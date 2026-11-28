@@ -134,9 +134,9 @@ export const TESTIMONIALS: Testimonial[] = [
 ];
 
 export const EVENTS: NewsEvent[] = [
-  { title: { ar: 'حملة كأس العالم', en: 'World Cup campaign' }, image: asset('events/world-cup.jpg'), href: '#events' },
-  { title: { ar: 'OC سبورت', en: 'OC Sport' }, image: asset('events/oc-sport.jpg'), href: '#events' },
-  { title: { ar: 'ذا جيم', en: 'The Game' }, image: asset('events/the-game.jpg'), href: '#events' },
+  { title: { ar: 'حملة كأس العالم', en: 'World Cup campaign' }, image: asset('events/world-cup.webp'), href: '#events' },
+  { title: { ar: 'OC سبورت', en: 'OC Sport' }, image: asset('events/oc-sport.webp'), href: '#events' },
+  { title: { ar: 'ذا جيم', en: 'The Game' }, image: asset('events/the-game.webp'), href: '#events' },
 ];
 
 export const FOOTER_LINKS: Localized[] = [
@@ -150,7 +150,7 @@ export const FOOTER_LINKS: Localized[] = [
 
 export const BRAND_VIDEO = {
   youtubeId: 'tNRFHvvzjfE',
-  poster: asset('video/poster.jpg'),
+  poster: asset('video/poster.webp'),
   title: {
     ar: 'هل أنت مستعد لاكتشاف مشروبك المفضل الجديد؟',
     en: 'Ready to discover your new favorite drink?',

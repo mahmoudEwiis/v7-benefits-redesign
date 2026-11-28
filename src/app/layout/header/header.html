@@ -1,0 +1,20 @@
+<div class="bar container">
+  <a class="brand" href="#top" aria-label="V7 الرئيسية">
+    <app-logo size="52px" />
+  </a>
+
+  <nav class="nav" aria-label="القائمة الرئيسية">
+    <ul>
+      @for (link of links; track link.fragment) {
+        <li>
+          <a [href]="'#' + link.fragment">{{ link.label }}</a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <div class="actions">
+    <a class="lang" href="https://v7-benefits.com/" hreflang="en" lang="en">EN</a>
+    <a class="btn cta" href="#products">اكتشف النكهات</a>
+  </div>
+</div>

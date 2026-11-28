@@ -8,6 +8,9 @@
 
 .stage {
   position: sticky;
+  // Sticky creates a stacking context: lift the whole stage above the can
+  // stage so the flavor name is never hidden behind the can.
+  z-index: 6;
   inset-block-start: 0;
   block-size: 100svh;
   overflow: hidden;

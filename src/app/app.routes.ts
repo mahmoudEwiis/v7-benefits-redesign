@@ -1,10 +1,12 @@
 import { Routes } from '@angular/router';
+import { langGuard } from './core/i18n/lang.guard';
 
 export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'ar' },
   {
-    path: '',
+    path: ':lang',
+    canMatch: [langGuard],
     loadComponent: () => import('./features/home/home').then((m) => m.Home),
-    title: 'V7 – مشروب فوار بالفيتامينات | من مصر إلى العالم',
   },
-  { path: '**', redirectTo: '' },
+  { path: '**', redirectTo: 'ar' },
 ];

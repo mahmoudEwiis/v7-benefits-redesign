@@ -47,6 +47,8 @@ export class ScrollCan {
   protected readonly flavor = signal(ALL_FLAVORS[0]);
 
   private stops: CanStop[] = [];
+  /** Last values written to the DOM, to skip redundant style writes. */
+  private last = { transform: '', opacity: '', spin: '', jelly: '' };
   private measured = { w: 0, h: 0, docH: 0 };
 
   constructor() {
@@ -75,22 +77,37 @@ export class ScrollCan {
     const { y, vh } = frame;
     if (innerWidth !== this.measured.w || vh !== this.measured.h) this.measure();
 
+    this.syncFlavor(flavorAt(this.stops, y, vh * LOOK_AHEAD));
+
     const pose = poseAt(this.stops, y);
     const vw = this.measured.w;
     const tx = pose.x * vw - CAN_W / 2;
     const ty = pose.y * vh - CAN_H / 2;
     const rig = this.rig().nativeElement;
-    rig.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${pose.rot.toFixed(2)}deg) scale(${pose.scale.toFixed(3)})`;
-    rig.style.opacity = pose.opacity.toFixed(3);
-    rig.style.visibility = pose.opacity < 0.01 ? 'hidden' : 'visible';
+    const opacity = pose.opacity.toFixed(2);
+    if (opacity !== this.last.opacity) {
+      this.last.opacity = opacity;
+      rig.style.opacity = opacity;
+      rig.style.visibility = pose.opacity < 0.01 ? 'hidden' : 'visible';
+    }
+    // Nothing else to do while the can is fully hidden.
+    if (pose.opacity < 0.01) return;
+
+    const transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${pose.rot.toFixed(2)}deg) scale(${pose.scale.toFixed(3)})`;
+    if (transform !== this.last.transform) {
+      this.last.transform = transform;
+      rig.style.transform = transform;
+    }
 
     if (!this.motion.reduced()) {
-      const spin = (y * SPIN_RATIO) % LABEL_WIDTH;
-      this.host.style.setProperty('--spin', `${spin.toFixed(1)}px`);
+      const spin = `${((y * SPIN_RATIO) % LABEL_WIDTH).toFixed(1)}px`;
+      if (spin !== this.last.spin) {
+        this.last.spin = spin;
+        this.host.style.setProperty('--spin', spin);
+      }
       this.squash(frame.velocity);
     }
 
-    this.syncFlavor(flavorAt(this.stops, y, vh * LOOK_AHEAD));
   }
 
   /** Stretch along the scroll direction and lean into it, like a jelly. */
@@ -98,8 +115,10 @@ export class ScrollCan {
     const v = Math.max(-1, Math.min(1, velocity / 60));
     const stretch = 1 + Math.abs(v) * MAX_SQUASH;
     const skew = v * 6;
-    this.jelly().nativeElement.style.transform =
-      `skewY(${skew.toFixed(2)}deg) scale(${(1 / Math.sqrt(stretch)).toFixed(3)}, ${stretch.toFixed(3)})`;
+    const transform = `skewY(${skew.toFixed(2)}deg) scale(${(1 / Math.sqrt(stretch)).toFixed(3)}, ${stretch.toFixed(3)})`;
+    if (transform === this.last.jelly) return;
+    this.last.jelly = transform;
+    this.jelly().nativeElement.style.transform = transform;
   }
 
   private syncFlavor(id: string | undefined): void {

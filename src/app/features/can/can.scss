@@ -1,5 +1,4 @@
 :host {
-  --spin: 0px;
   display: block;
   inline-size: 200px;
   direction: ltr;
@@ -39,7 +38,7 @@
   display: flex;
   inline-size: calc(628px * 2);
   block-size: 100%;
-  transform: translate3d(calc(var(--spin) * -1), 0, 0);
+  transform: translate3d(calc(var(--spin, 0px) * -1), 0, 0);
   will-change: transform;
 }
 

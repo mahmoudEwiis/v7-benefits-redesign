@@ -4,10 +4,11 @@ import { About } from './sections/about/about';
 import { Flavors } from './sections/flavors/flavors';
 import { Products } from './sections/products/products';
 import { Video } from './sections/video/video';
+import { Testimonials } from './sections/testimonials/testimonials';
 
 @Component({
   selector: 'app-home',
-  imports: [Hero, About, Flavors, Products, Video],
+  imports: [Hero, About, Flavors, Products, Video, Testimonials],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-hero />
@@ -19,6 +20,7 @@ import { Video } from './sections/video/video';
     } @placeholder {
       <div class="defer-slot" style="min-height: 60vh"></div>
     }
+    <app-testimonials />
   `,
 })
 export class Home {}

@@ -1,0 +1,22 @@
+<section class="testimonials section" aria-labelledby="testimonials-title">
+  <div class="container head">
+    <span class="eyebrow" appReveal>آراء عائلة V7</span>
+    <h2 id="testimonials-title" class="title-lg" appReveal [revealDelay]="80">بيحبوه من أول رشفة</h2>
+  </div>
+
+  <div class="rail">
+    <ul class="track">
+      @for (item of loop; track $index; let i = $index) {
+        <li class="card" [attr.aria-hidden]="i >= items.length ? true : null">
+          <div class="stars" [attr.aria-label]="item.rating + ' من 5'">
+            @for (s of stars; track s) {
+              <app-icon name="star" [filled]="true" />
+            }
+          </div>
+          <blockquote>{{ item.quote }}</blockquote>
+          <cite>{{ item.name }}</cite>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

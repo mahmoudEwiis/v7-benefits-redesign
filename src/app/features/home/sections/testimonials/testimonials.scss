@@ -1,0 +1,72 @@
+.testimonials {
+  background: #fff;
+  overflow: clip;
+}
+
+.head {
+  text-align: center;
+}
+
+.rail {
+  margin-block-start: 2.5rem;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+
+  &:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+.track {
+  display: flex;
+  gap: 1.25rem;
+  inline-size: max-content;
+  margin: 0;
+  padding: 1rem 0;
+  list-style: none;
+  animation: slide 50s linear infinite;
+  will-change: transform;
+}
+
+.card {
+  inline-size: min(360px, 80vw);
+  padding: 1.6rem;
+  border-radius: var(--radius-lg);
+  background: var(--v7-mist);
+  transition: transform 0.4s var(--ease-jelly), background-color 0.3s ease;
+
+  &:hover {
+    transform: translateY(-6px) rotate(-1deg);
+    background: var(--flavor-soft);
+  }
+
+  blockquote {
+    margin: 0.75rem 0 1rem;
+    font-size: 1.05rem;
+  }
+
+  cite {
+    font-style: normal;
+    font-weight: 900;
+    color: var(--v7-green);
+  }
+}
+
+.stars {
+  display: flex;
+  gap: 0.15rem;
+  color: #f5b301;
+  font-size: 0.75rem;
+}
+
+@keyframes slide {
+  to {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    overflow-x: auto;
+  }
+}

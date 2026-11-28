@@ -13,6 +13,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { PRODUCT_LINES } from '../../../../core/data/site-content';
 import { ScrollService } from '../../../../core/services/scroll.service';
+import { LOOK_AHEAD } from '../../../can/can-stops';
 
 /**
  * Pinned "flavor carousel": the section is N viewports tall and its stage is
@@ -40,12 +41,11 @@ export class Flavors {
     afterNextRender(() => {
       const el = this.section().nativeElement;
       const stop = this.scroll.onFrame(({ vh }) => {
-        // getBoundingClientRect on a single element is cheap and layout is clean here
-        // (no writes happen before this read within the frame).
-        const rect = el.getBoundingClientRect();
-        const travel = Math.max(1, rect.height - vh);
-        const progress = Math.min(0.999, Math.max(0, -rect.top / travel));
-        const next = Math.floor(progress * this.flavors.length);
+        // Each step is exactly one viewport tall. Use the same 35% look-ahead
+        // as the scroll can (flavorAt) so the copy and the can swap together.
+        const top = el.getBoundingClientRect().top;
+        const raw = Math.floor((-top + vh * LOOK_AHEAD) / vh);
+        const next = Math.min(this.flavors.length - 1, Math.max(0, raw));
         if (next !== this.index()) this.index.set(next);
       });
       destroyRef.onDestroy(stop);

@@ -19,6 +19,9 @@ export interface CanStop {
 
 const MOBILE_QUERY = '(max-width: 860px)';
 
+/** Fraction of the viewport ahead of the scroll position at which a flavor swaps. */
+export const LOOK_AHEAD = 0.35;
+
 const num = (value: string | undefined, fallback: number) => {
   const n = value === undefined ? NaN : Number(value);
   return Number.isFinite(n) ? n : fallback;

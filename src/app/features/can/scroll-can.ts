@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Can, LABEL_WIDTH } from './can';
-import { CanStop, flavorAt, poseAt, readStops } from './can-stops';
+import { CanStop, LOOK_AHEAD, flavorAt, poseAt, readStops } from './can-stops';
 import { ALL_FLAVORS } from '../../core/data/site-content';
 import { ScrollFrame, ScrollService } from '../../core/services/scroll.service';
 import { MotionService } from '../../core/services/motion.service';
@@ -90,7 +90,7 @@ export class ScrollCan {
       this.squash(frame.velocity);
     }
 
-    this.syncFlavor(flavorAt(this.stops, y, vh * 0.35));
+    this.syncFlavor(flavorAt(this.stops, y, vh * LOOK_AHEAD));
   }
 
   /** Stretch along the scroll direction and lean into it, like a jelly. */

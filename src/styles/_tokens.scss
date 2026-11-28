@@ -1,0 +1,32 @@
+// Brand design tokens extracted from the current v7-benefits.com identity.
+:root {
+  --v7-green: #0a7f40;
+  --v7-green-600: #086a35;
+  --v7-green-300: #36a556;
+  --v7-blue: #248acc;
+  --v7-ink: #0b0f0c;
+  --v7-ink-soft: #5c5c5c;
+  --v7-paper: #ffffff;
+  --v7-mist: #efefef;
+  --v7-line: #d8d8d8;
+
+  // Active flavor accent, updated at runtime by the scroll can.
+  --flavor: var(--v7-green);
+  --flavor-soft: color-mix(in oklab, var(--flavor) 18%, white);
+
+  --font-sans: 'Tajawal', 'Avenir Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 20px;
+  --radius-lg: 36px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 10px 30px -12px rgb(10 127 64 / 0.25);
+  --shadow-card: 0 24px 60px -24px rgb(11 15 12 / 0.25);
+
+  --container: min(1200px, 100% - 2.5rem);
+  --header-h: 76px;
+
+  --ease-jelly: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

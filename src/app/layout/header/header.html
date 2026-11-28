@@ -16,5 +16,26 @@
   <div class="actions">
     <a class="lang" href="https://v7-benefits.com/" hreflang="en" lang="en">EN</a>
     <a class="btn cta" href="#products">اكتشف النكهات</a>
+    <button
+      class="burger"
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mobile-menu"
+      (click)="toggleMenu()"
+    >
+      <span class="visually-hidden">{{ menuOpen() ? 'إغلاق القائمة' : 'فتح القائمة' }}</span>
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+    </button>
   </div>
+</div>
+
+<div id="mobile-menu" class="sheet" [attr.inert]="menuOpen() ? null : ''">
+  <ul>
+    @for (link of links; track link.fragment; let i = $index) {
+      <li [style.--i]="i">
+        <a [href]="'#' + link.fragment" (click)="menuOpen.set(false)">{{ link.label }}</a>
+      </li>
+    }
+  </ul>
 </div>

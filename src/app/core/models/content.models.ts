@@ -1,6 +1,8 @@
+import { Localized } from '../i18n/i18n';
+
 export interface Flavor {
   id: string;
-  name: string;
+  name: Localized;
   /** Latin name printed on the can label. */
   label: string;
   /** Main can color. */
@@ -8,34 +10,34 @@ export interface Flavor {
   /** Secondary color used for gradients and highlights. */
   accent: string;
   image?: string;
-  badge?: string;
+  badge?: Localized;
 }
 
 export interface ProductLine {
   id: string;
   title: string;
-  description: string;
+  description: Localized;
   flavors: Flavor[];
 }
 
 export interface Feature {
   icon: string;
-  title: string;
+  title: Localized;
 }
 
 export interface Testimonial {
-  name: string;
-  quote: string;
+  name: Localized;
+  quote: Localized;
   rating: number;
 }
 
 export interface NewsEvent {
-  title: string;
+  title: Localized;
   image: string;
   href: string;
 }
 
 export interface NavLink {
-  label: string;
+  label: Localized;
   fragment: string;
 }

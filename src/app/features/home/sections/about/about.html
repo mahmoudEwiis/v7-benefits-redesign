@@ -1,0 +1,40 @@
+<section
+  id="about"
+  class="about section"
+  data-can-stop
+  data-can-offset="0.25"
+  data-can-x="0.76"
+  data-can-y="0.52"
+  data-can-scale="0.95"
+  data-can-rot="12"
+  data-can-flavor="lemon-mint"
+  data-can-mx="0.2"
+  data-can-my="0.24"
+  data-can-mscale="0.32"
+>
+  <div class="container grid">
+    <div class="copy">
+      <span class="eyebrow" appReveal>من نحن</span>
+      <h2 class="title-lg" appReveal [revealDelay]="80">فوران مع قليل من العناية الإضافية</h2>
+      <p class="lead" appReveal [revealDelay]="140">{{ text }}</p>
+
+      <ul class="features">
+        @for (feature of features; track feature.title; let i = $index) {
+          <li appReveal [revealDelay]="200 + i * 60">
+            <span class="icon"><app-icon [name]="feature.icon" /></span>
+            {{ feature.title }}
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      @for (feature of marquee; track $index) {
+        <span>{{ feature.title }}</span>
+        <span class="dot">✦</span>
+      }
+    </div>
+  </div>
+</section>

@@ -1,10 +1,14 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Hero } from './sections/hero/hero';
+import { About } from './sections/about/about';
 
 @Component({
   selector: 'app-home',
-  imports: [Hero],
+  imports: [Hero, About],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<app-hero />`,
+  template: `
+    <app-hero />
+    <app-about />
+  `,
 })
 export class Home {}

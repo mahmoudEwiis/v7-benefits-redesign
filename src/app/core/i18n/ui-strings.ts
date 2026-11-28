@@ -50,5 +50,6 @@ export const UI = {
   siteLinks: { ar: 'روابط الموقع', en: 'Site links' },
   followUs: { ar: 'تابعنا', en: 'Follow us' },
   madeIn: { ar: 'صُنع في مصر بكل حب', en: 'Made with love in Egypt' },
+  backToTop: { ar: 'الرجوع لأعلى', en: 'Back to top' },
   canLabel: { ar: 'علبة V7 بنكهة', en: 'V7 can,' },
 } satisfies Record<string, Localized>;

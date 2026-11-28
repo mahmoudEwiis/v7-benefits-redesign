@@ -1,0 +1,9 @@
+<button type="button" class="btn-top" [attr.aria-label]="i18n.t(ui.backToTop)" [attr.tabindex]="visible() ? 0 : -1" (click)="toTop()">
+  <svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="track" cx="24" cy="24" r="22" />
+    <circle #progress class="progress" cx="24" cy="24" r="22" [attr.stroke-dasharray]="ring" [attr.stroke-dashoffset]="ring" />
+  </svg>
+  <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 19V5m-6 6 6-6 6 6" />
+  </svg>
+</button>

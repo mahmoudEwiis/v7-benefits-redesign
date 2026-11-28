@@ -1,0 +1,86 @@
+:host {
+  position: fixed;
+  inset-block-end: calc(1.25rem + env(safe-area-inset-bottom));
+  // RTL: bottom-left; LTR: bottom-right (end side in both).
+  inset-inline-end: 1.25rem;
+  z-index: 40;
+  opacity: 0;
+  transform: translateY(24px) scale(0.6);
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.5s var(--ease-jelly);
+}
+
+:host(.is-visible) {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.btn-top {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--v7-green);
+  color: #fff;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.4s var(--ease-jelly), background-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px) scale(1.06);
+    background: var(--v7-green-600);
+
+    .arrow {
+      transform: translateY(-3px);
+    }
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+
+  circle {
+    fill: none;
+    stroke-width: 3;
+  }
+
+  .track {
+    stroke: rgb(255 255 255 / 0.22);
+  }
+
+  .progress {
+    stroke: #fff;
+    stroke-linecap: round;
+  }
+}
+
+.arrow {
+  inline-size: 22px;
+  block-size: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s var(--ease-jelly);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host,
+  .btn-top,
+  .arrow {
+    transition: opacity 0.2s ease;
+  }
+}

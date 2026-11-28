@@ -5,12 +5,14 @@
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  // In RTL the first column sits on the right: keep it free for the can.
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
 }
 
 .copy {
   position: relative;
   z-index: 6;
+  grid-column: 2;
 }
 
 .features {
@@ -85,6 +87,10 @@
 @media (max-width: 860px) {
   .grid {
     grid-template-columns: 1fr;
+  }
+
+  .copy {
+    grid-column: 1;
   }
 
   .features {

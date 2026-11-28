@@ -90,7 +90,8 @@ export function drawCan(ctx: CanvasRenderingContext2D, texture: CanTexture, spin
 
   for (let x = Math.floor(CX - R); x < Math.ceil(CX + R); x++) {
     const s = Math.max(-1, Math.min(1, (x + 0.5 - CX) / R));
-    let u = ((Math.asin(s) + spin) * R) % STRIP_W;
+    // + ARC_W / 2 so that spin = 0 faces the center of the front label.
+    let u = ((Math.asin(s) + spin) * R + ARC_W / 2) % STRIP_W;
     if (u < 0) u += STRIP_W;
     ctx.drawImage(strip, u, 0, 1, BASE_Y, x, 0, 1, BASE_Y);
   }

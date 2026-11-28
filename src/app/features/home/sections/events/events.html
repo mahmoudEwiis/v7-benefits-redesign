@@ -1,0 +1,34 @@
+<section
+  id="events"
+  class="events section"
+  data-can-stop
+  data-can-offset="0.2"
+  data-can-x="0.3"
+  data-can-y="1.1"
+  data-can-scale="0.6"
+  data-can-rot="-20"
+  data-can-opacity="0"
+>
+  <div class="container">
+    <header class="head">
+      <span class="eyebrow" appReveal>الأخبار والفعاليات</span>
+      <h2 class="title-lg" appReveal [revealDelay]="80">V7 في كل مكان</h2>
+    </header>
+
+    <ul class="grid">
+      @for (event of events; track event.title; let i = $index) {
+        <li class="card" appReveal [revealDelay]="i * 90">
+          <a [href]="event.href">
+            <div class="media">
+              <img [src]="event.image" [alt]="event.title" width="600" height="420" loading="lazy" decoding="async" />
+            </div>
+            <div class="body">
+              <h3>{{ event.title }}</h3>
+              <span class="more">اعرف المزيد <app-icon name="arrow" /></span>
+            </div>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

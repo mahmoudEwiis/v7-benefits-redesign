@@ -3,16 +3,22 @@ import { Hero } from './sections/hero/hero';
 import { About } from './sections/about/about';
 import { Flavors } from './sections/flavors/flavors';
 import { Products } from './sections/products/products';
+import { Video } from './sections/video/video';
 
 @Component({
   selector: 'app-home',
-  imports: [Hero, About, Flavors, Products],
+  imports: [Hero, About, Flavors, Products, Video],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-hero />
     <app-about />
     <app-flavors />
     <app-products />
+    @defer (on viewport) {
+      <app-video />
+    } @placeholder {
+      <div class="defer-slot" style="min-height: 60vh"></div>
+    }
   `,
 })
 export class Home {}

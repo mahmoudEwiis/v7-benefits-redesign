@@ -90,3 +90,9 @@ export const EVENTS: NewsEvent[] = [
 ];
 
 export const FOOTER_LINKS: string[] = ['الرئيسية', 'تعرف على الفريق', 'منتجاتنا', 'جدنا', 'الفعاليات', 'التوظيف'];
+
+export const BRAND_VIDEO = {
+  youtubeId: 'tNRFHvvzjfE',
+  poster: media('2025/03/banner2.jpg'),
+  title: 'هل أنت مستعد لاكتشاف مشروبك المفضل الجديد؟',
+};

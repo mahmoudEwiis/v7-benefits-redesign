@@ -1,0 +1,47 @@
+<section
+  #section
+  id="flavors"
+  class="flavors"
+  aria-label="نكهات V7"
+  [style.--c]="active().color"
+  [style.--a]="active().accent"
+>
+  <div class="stage">
+    <p class="ghost" aria-hidden="true">{{ active().label }}</p>
+
+    <div class="container copy">
+      <span class="eyebrow">نكهات V7</span>
+      <h2 class="title-xl name">
+        @for (flavor of flavors; track flavor.id; let i = $index) {
+          <span class="name-item" [class.is-active]="i === index()" [attr.aria-hidden]="i !== index()">
+            {{ flavor.name }}
+          </span>
+        }
+      </h2>
+      @if (active().badge) {
+        <span class="badge">{{ active().badge }}</span>
+      }
+    </div>
+
+    <ol class="dots" aria-hidden="true">
+      @for (flavor of flavors; track flavor.id; let i = $index) {
+        <li [class.is-active]="i === index()" [style.background]="flavor.color"></li>
+      }
+    </ol>
+  </div>
+
+  @for (flavor of flavors; track flavor.id; let i = $index) {
+    <div
+      class="step"
+      [style.top.%]="(i / flavors.length) * 100"
+      data-can-stop
+      [attr.data-can-flavor]="flavor.id"
+      data-can-x="0.5"
+      data-can-y="0.55"
+      data-can-scale="1.25"
+      [attr.data-can-rot]="i % 2 ? 8 : -8"
+      data-can-my="0.6"
+      data-can-mscale="0.85"
+    ></div>
+  }
+</section>

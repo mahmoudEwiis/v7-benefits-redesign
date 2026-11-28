@@ -2,9 +2,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  Injector,
   ElementRef,
   PLATFORM_ID,
   afterNextRender,
+  effect,
   inject,
   signal,
   viewChild,
@@ -15,6 +17,7 @@ import { CanStop, LOOK_AHEAD, flavorAt, poseAt, readStops } from './can-stops';
 import { ALL_FLAVORS } from '../../core/data/site-content';
 import { ScrollFrame, ScrollService } from '../../core/services/scroll.service';
 import { MotionService } from '../../core/services/motion.service';
+import { I18n } from '../../core/i18n/i18n';
 
 /** One full turn of the can every N scrolled pixels. */
 const PX_PER_TURN = 1100;
@@ -40,6 +43,8 @@ const MAX_SQUASH = 0.14;
 export class ScrollCan {
   private readonly scroll = inject(ScrollService);
   private readonly motion = inject(MotionService);
+  private readonly i18n = inject(I18n);
+  private readonly injector = inject(Injector);
   private readonly rig = viewChild.required<ElementRef<HTMLElement>>('rig');
   private readonly jelly = viewChild.required<ElementRef<HTMLElement>>('jelly');
   private readonly can = viewChild.required(Can);
@@ -62,7 +67,17 @@ export class ScrollCan {
       resizeObserver?.observe(document.body);
       const stop = this.scroll.onFrame((frame) => this.render(frame));
       this.preloadFlavors();
+      // Layout direction flips the choreography: re-measure after the switch renders.
+      const i18n = this.i18n;
+      const dirEffect = effect(
+        () => {
+          i18n.dir();
+          requestAnimationFrame(() => this.measure());
+        },
+        { injector: this.injector },
+      );
       destroyRef.onDestroy(() => {
+        dirEffect.destroy();
         stop();
         resizeObserver?.disconnect();
       });

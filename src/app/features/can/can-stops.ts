@@ -38,6 +38,11 @@ const num = (value: string | undefined, fallback: number) => {
  */
 export function readStops(root: ParentNode = document): CanStop[] {
   const mobile = typeof matchMedia === 'function' && matchMedia(MOBILE_QUERY).matches;
+  // Poses are authored for the Arabic (RTL) layout; mirror them for LTR so the
+  // can always sits opposite the copy.
+  const ltr = document.documentElement.dir === 'ltr';
+  const mirrorX = (x: number) => (ltr ? 1 - x : x);
+  const mirrorRot = (r: number) => (ltr ? -r : r);
   const vh = innerHeight;
   const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
   const pick = (d: DOMStringMap, key: string) =>
@@ -52,10 +57,10 @@ export function readStops(root: ParentNode = document): CanStop[] {
         at: Math.min(maxScroll, Math.max(0, top - offset)),
         flavor: d['canFlavor'],
         pose: {
-          x: num(pick(d, 'x'), 0.5),
+          x: mirrorX(num(pick(d, 'x'), 0.5)),
           y: num(pick(d, 'y'), 0.5),
           scale: num(pick(d, 'scale'), 1),
-          rot: num(pick(d, 'rot'), 0),
+          rot: mirrorRot(num(pick(d, 'rot'), 0)),
           opacity: num(pick(d, 'opacity'), 1),
         },
       } satisfies CanStop;

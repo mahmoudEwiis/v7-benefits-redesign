@@ -1,59 +1,70 @@
-# V7Benefits
+# V7 Benefits — Redesign
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+إعادة تصميم موقع **V7** (مشروب فوار بالفيتامينات، من مصر إلى العالم) باستخدام Angular، مع الحفاظ على هوية الشركة: اللوجو الرسمي، اللون الأخضر `#0a7f40`، والمحتوى العربي (RTL).
+أهم حاجة في التصميم: علبة V7 بتلف وتتحرك وتغيّر نكهتها مع كل scroll، بأداء عالي.
 
-## Development server
+A modern, RTL-first redesign of [v7-benefits.com](https://v7-benefits.com/ar/) built with **Angular 22** (standalone components, signals, zoneless-friendly).
 
-To start a local development server, run:
+## Highlights
 
-```bash
-ng serve
+- **Scroll-driven can**: a layered HTML + inline-SVG can (no video, no WebGL) that
+  - spins as you scroll (label strip translated under static cylindrical shading),
+  - travels between sections along a path declared in markup (`data-can-*` stops),
+  - squashes and stretches like jelly based on scroll velocity,
+  - switches flavor (and the page accent color) per section.
+- **Pinned flavor showcase** with one viewport per flavor.
+- Product lines (V7, Flavored Malt, Super Soda), benefits, video, testimonials, events and contact CTA, all with the brand's original Arabic copy.
+
+## Performance notes
+
+- One passive scroll listener + one `requestAnimationFrame` for the whole app (`ScrollService`).
+- The can writes transforms / CSS variables directly, outside change detection, and skips unchanged writes.
+- Layout is measured only on load/resize (`ResizeObserver`), never inside the scroll frame.
+- Only `transform` and `opacity` are animated; `will-change` is limited to moving layers.
+- Home route is lazy loaded, the video section is `@defer`-loaded and uses a click-to-play YouTube facade.
+- Images are lazy/async with explicit dimensions (no CLS); cards use `content-visibility`.
+- `prefers-reduced-motion` disables spin, jelly, marquees and floating effects.
+
+## Choreographing the can
+
+Any element can declare where the can should be when it reaches the top of the viewport:
+
+```html
+<section
+  data-can-stop
+  data-can-x="0.25"      <!-- 0..1 of viewport width -->
+  data-can-y="0.5"       <!-- 0..1 of viewport height -->
+  data-can-scale="1"
+  data-can-rot="-8"
+  data-can-opacity="1"
+  data-can-flavor="blueberry"
+  data-can-offset="0.3"  <!-- reach the pose 30vh before the top -->
+  data-can-mx="0.5"      <!-- m-prefixed = mobile (≤ 860px) overrides -->
+></section>
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Scripts
 
-## Code scaffolding
+| Command | What it does |
+| --- | --- |
+| `npm start` | Dev server on http://localhost:4200 |
+| `npm run build` | Production build to `dist/v7-benefits` |
+| `npm run test:ci` | Unit tests (Vitest) |
+| `npm run media:sync` | Download product/event images into `public/media` to self-host them |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Project structure
 
-```bash
-ng generate component component-name
+```
+src/app
+├── core/            # config, models, site content, scroll & motion services
+├── layout/          # header (with mobile sheet) and footer
+├── shared/          # logo (CSS-mask tinted), icons, reveal directive
+└── features/
+    ├── can/         # can component, scroll stage, stop interpolation
+    └── home/        # page sections: hero, about, flavors, products, video,
+                     # testimonials, events, contact
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Brand assets
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The official logo lives in `public/assets/brand`. Product photography is currently loaded from the brand's existing media library (`MEDIA_BASE` in `src/app/core/config.ts`); run `npm run media:sync` and point `MEDIA_BASE` to `/media` to self-host it.

@@ -11,20 +11,20 @@
 >
   <div class="container">
     <header class="head">
-      <span class="eyebrow" appReveal>الأخبار والفعاليات</span>
-      <h2 class="title-lg" appReveal [revealDelay]="80">V7 في كل مكان</h2>
+      <span class="eyebrow" appReveal>{{ i18n.t(ui.eventsEyebrow) }}</span>
+      <h2 class="title-lg" appReveal [revealDelay]="80">{{ i18n.t(ui.eventsTitle) }}</h2>
     </header>
 
     <ul class="grid">
-      @for (event of events; track event.title; let i = $index) {
+      @for (event of events; track event.image; let i = $index) {
         <li class="card" appReveal [revealDelay]="i * 90">
           <a [href]="event.href">
             <div class="media">
-              <img [src]="event.image" [alt]="event.title" width="600" height="420" loading="lazy" decoding="async" />
+              <img [src]="event.image" [alt]="i18n.t(event.title)" width="600" height="420" loading="lazy" decoding="async" />
             </div>
             <div class="body">
-              <h3>{{ event.title }}</h3>
-              <span class="more">اعرف المزيد <app-icon name="arrow" /></span>
+              <h3>{{ i18n.t(event.title) }}</h3>
+              <span class="more">{{ i18n.t(ui.learnMore) }} <app-icon name="arrow" class="dir-arrow" /></span>
             </div>
           </a>
         </li>

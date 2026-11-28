@@ -4,17 +4,17 @@
       @if (playing()) {
         <iframe
           [src]="src()"
-          [title]="video.title"
+          [title]="i18n.t(video.title)"
           allow="autoplay; encrypted-media; picture-in-picture"
           allowfullscreen
         ></iframe>
       } @else {
         <img [src]="video.poster" alt="" width="1600" height="700" loading="lazy" decoding="async" />
         <div class="overlay">
-          <h2 class="title-lg">{{ video.title }}</h2>
+          <h2 class="title-lg">{{ i18n.t(video.title) }}</h2>
           <button type="button" class="play" (click)="playing.set(true)">
             <app-icon name="play" [filled]="true" />
-            <span class="visually-hidden">تشغيل الفيديو</span>
+            <span class="visually-hidden">{{ i18n.t(ui.playVideo) }}</span>
           </button>
         </div>
       }

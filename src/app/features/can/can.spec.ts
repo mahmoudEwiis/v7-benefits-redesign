@@ -9,7 +9,7 @@ describe('Can', () => {
     fixture.componentRef.setInput('flavor', flavor);
     await fixture.whenStable();
     const host = fixture.nativeElement as HTMLElement;
-    expect(host.getAttribute('aria-label')).toContain(flavor.name);
+    expect(host.getAttribute('aria-label')).toContain(flavor.name.ar);
     expect(host.querySelector('canvas')).toBeTruthy();
   });
 });

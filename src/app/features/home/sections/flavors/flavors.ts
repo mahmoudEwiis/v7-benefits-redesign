@@ -1,15 +1,6 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  ElementRef,
-  PLATFORM_ID,
-  afterNextRender,
-  computed,
-  inject,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, PLATFORM_ID, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
+import { I18n } from '../../../../core/i18n/i18n';
+import { UI } from '../../../../core/i18n/ui-strings';
 import { isPlatformBrowser } from '@angular/common';
 import { PRODUCT_LINES } from '../../../../core/data/site-content';
 import { ScrollService } from '../../../../core/services/scroll.service';
@@ -28,6 +19,8 @@ import { LOOK_AHEAD } from '../../../can/can-stops';
   host: { '[style.--steps]': 'flavors.length' },
 })
 export class Flavors {
+  protected readonly i18n = inject(I18n);
+  protected readonly ui = UI;
   private readonly scroll = inject(ScrollService);
   private readonly section = viewChild.required<ElementRef<HTMLElement>>('section');
 

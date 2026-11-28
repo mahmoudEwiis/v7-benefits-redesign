@@ -11,11 +11,11 @@
 >
   <div class="container">
     <header class="head">
-      <span class="eyebrow" appReveal>منتجاتنا</span>
-      <h2 class="title-lg" appReveal [revealDelay]="80">ثلاث عائلات، نكهات بلا حدود</h2>
+      <span class="eyebrow" appReveal>{{ i18n.t(ui.productsEyebrow) }}</span>
+      <h2 class="title-lg" appReveal [revealDelay]="80">{{ i18n.t(ui.productsTitle) }}</h2>
     </header>
 
-    <div class="tabs" role="tablist" aria-label="خطوط المنتجات" appReveal [revealDelay]="140">
+    <div class="tabs" role="tablist" [attr.aria-label]="i18n.t(ui.productLines)" appReveal [revealDelay]="140">
       @for (line of lines; track line.id) {
         <button
           type="button"
@@ -32,25 +32,25 @@
     </div>
 
     <div class="panel" role="tabpanel" [id]="'panel-' + active().id" [attr.aria-labelledby]="'tab-' + active().id">
-      <p class="lead">{{ active().description }}</p>
+      <p class="lead">{{ i18n.t(active().description) }}</p>
 
       <ul class="grid">
         @for (flavor of active().flavors; track flavor.id; let i = $index) {
           <li class="card" [style.--c]="flavor.color" [style.--a]="flavor.accent" [style.--i]="i">
             @if (flavor.badge) {
-              <span class="badge">{{ flavor.badge }}</span>
+              <span class="badge">{{ i18n.t(flavor.badge) }}</span>
             }
             <div class="shot">
               <img
                 [src]="flavor.image"
-                [alt]="'علبة ' + flavor.name"
+                [alt]="i18n.t(ui.canOf) + ' ' + i18n.t(flavor.name)"
                 width="400"
                 height="640"
                 loading="lazy"
                 decoding="async"
               />
             </div>
-            <h3>{{ flavor.name }}</h3>
+            <h3>{{ i18n.t(flavor.name) }}</h3>
             <span class="latin">{{ flavor.label }}</span>
           </li>
         }

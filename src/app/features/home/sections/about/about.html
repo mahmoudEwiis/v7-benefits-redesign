@@ -15,15 +15,15 @@
 >
   <div class="container grid">
     <div class="copy">
-      <span class="eyebrow" appReveal>من نحن</span>
-      <h2 class="title-lg" appReveal [revealDelay]="80">فوران مع قليل من العناية الإضافية</h2>
-      <p class="lead" appReveal [revealDelay]="140">{{ text }}</p>
+      <span class="eyebrow" appReveal>{{ i18n.t(ui.aboutEyebrow) }}</span>
+      <h2 class="title-lg" appReveal [revealDelay]="80">{{ i18n.t(ui.aboutTitle) }}</h2>
+      <p class="lead" appReveal [revealDelay]="140">{{ i18n.t(text) }}</p>
 
       <ul class="features">
-        @for (feature of features; track feature.title; let i = $index) {
+        @for (feature of features; track feature.icon; let i = $index) {
           <li appReveal [revealDelay]="200 + i * 60">
             <span class="icon"><app-icon [name]="feature.icon" /></span>
-            {{ feature.title }}
+            {{ i18n.t(feature.title) }}
           </li>
         }
       </ul>
@@ -33,7 +33,7 @@
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
       @for (feature of marquee; track $index) {
-        <span>{{ feature.title }}</span>
+        <span>{{ i18n.t(feature.title) }}</span>
         <span class="dot">✦</span>
       }
     </div>

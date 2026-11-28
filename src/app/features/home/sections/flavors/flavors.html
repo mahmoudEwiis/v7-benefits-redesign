@@ -2,7 +2,7 @@
   #section
   id="flavors"
   class="flavors"
-  aria-label="نكهات V7"
+  [attr.aria-label]="i18n.t(ui.flavorsEyebrow)"
   [style.--c]="active().color"
   [style.--a]="active().accent"
 >
@@ -10,16 +10,16 @@
     <p class="ghost" aria-hidden="true">{{ active().label }}</p>
 
     <div class="container copy">
-      <span class="eyebrow">نكهات V7</span>
+      <span class="eyebrow">{{ i18n.t(ui.flavorsEyebrow) }}</span>
       <h2 class="title-xl name">
         @for (flavor of flavors; track flavor.id; let i = $index) {
           <span class="name-item" [class.is-active]="i === index()" [attr.aria-hidden]="i !== index()">
-            {{ flavor.name }}
+            {{ i18n.t(flavor.name) }}
           </span>
         }
       </h2>
       @if (active().badge) {
-        <span class="badge">{{ active().badge }}</span>
+        <span class="badge">{{ i18n.t(active().badge!) }}</span>
       }
     </div>
 

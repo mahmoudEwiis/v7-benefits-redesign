@@ -5,22 +5,22 @@
 
   <div class="container inner">
     <div class="copy">
-      <span class="eyebrow" appReveal>مشروب فوار بالفيتامينات</span>
+      <span class="eyebrow" appReveal>{{ i18n.t(ui.heroEyebrow) }}</span>
       <h1 class="title-xl" appReveal [revealDelay]="80">
-        من مصر
-        <span class="accent">إلى العالم</span>
+        {{ i18n.t(ui.heroLine1) }}
+        <span class="accent">{{ i18n.t(ui.heroLine2) }}</span>
       </h1>
       <p class="lead" appReveal [revealDelay]="160">
-        طبيعي، بسيط، وفوار. فيتامينات وعسل نحل ونكهات طبيعية ١٠٠٪، بدون مواد حافظة وبدون كافيين.
+        {{ i18n.t(ui.heroLead) }}
       </p>
       <div class="ctas" appReveal [revealDelay]="240">
-        <a class="btn" href="#products">اكتشف النكهات</a>
-        <a class="btn btn--ghost" href="#about">تعرّف علينا</a>
+        <a class="btn" href="#products">{{ i18n.t(ui.discover) }}</a>
+        <a class="btn btn--ghost" href="#about">{{ i18n.t(ui.getToKnowUs) }}</a>
       </div>
     </div>
   </div>
 
-  <a class="scroll-hint" href="#about" aria-label="مرّر للأسفل">
+  <a class="scroll-hint" href="#about" [attr.aria-label]="i18n.t(ui.scrollDown)">
     <span></span>
   </a>
 </section>

@@ -13,6 +13,8 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Flavor } from '../../core/models/content.models';
+import { I18n } from '../../core/i18n/i18n';
+import { UI } from '../../core/i18n/ui-strings';
 import { CAN_CANVAS, CanTexture, SPIN_PERIOD, drawCan, loadCanTexture } from './can-renderer';
 
 /** Duration of the extra full turn played when the flavor changes. */
@@ -39,7 +41,10 @@ const SWAP_MS = 750;
 export class Can {
   readonly flavor = input.required<Flavor>();
 
-  protected readonly ariaLabel = computed(() => `علبة V7 بنكهة ${this.flavor().name}`);
+  private readonly i18n = inject(I18n);
+  protected readonly ariaLabel = computed(
+    () => `${this.i18n.t(UI.canLabel)} ${this.i18n.t(this.flavor().name)}`,
+  );
   protected readonly size = CAN_CANVAS;
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');

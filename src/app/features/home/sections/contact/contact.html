@@ -14,12 +14,12 @@
 >
   <div class="container inner">
     <div class="card">
-      <span class="eyebrow" appReveal>تواصل معنا</span>
-      <h2 class="title-lg" appReveal [revealDelay]="80">هل تريد أن تترك أثرًا؟</h2>
-      <p class="lead" appReveal [revealDelay]="140">تواصل معنا واصبح جزءًا من عائلة V7!</p>
+      <span class="eyebrow" appReveal>{{ i18n.t(ui.contactEyebrow) }}</span>
+      <h2 class="title-lg" appReveal [revealDelay]="80">{{ i18n.t(ui.contactTitle) }}</h2>
+      <p class="lead" appReveal [revealDelay]="140">{{ i18n.t(ui.contactLead) }}</p>
       <div class="ctas" appReveal [revealDelay]="200">
-        <a class="btn" [href]="contactUrl" target="_blank" rel="noopener">تواصل معنا</a>
-        <a class="btn btn--ghost" href="#products">شوف المنتجات</a>
+        <a class="btn" [href]="contactUrl" target="_blank" rel="noopener">{{ i18n.t(ui.contactCta) }}</a>
+        <a class="btn btn--ghost" href="#products">{{ i18n.t(ui.seeProducts) }}</a>
       </div>
     </div>
   </div>

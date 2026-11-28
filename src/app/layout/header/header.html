@@ -7,7 +7,13 @@
     <ul>
       @for (link of links; track link.fragment) {
         <li>
-          <a [href]="'#' + link.fragment">{{ i18n.t(link.label) }}</a>
+          <a
+            [href]="'#' + link.fragment"
+            [class.is-active]="activeLink() === link.fragment"
+            [attr.aria-current]="activeLink() === link.fragment ? 'location' : null"
+          >
+            {{ i18n.t(link.label) }}
+          </a>
         </li>
       }
     </ul>
@@ -42,7 +48,14 @@
   <ul>
     @for (link of links; track link.fragment; let i = $index) {
       <li [style.--i]="i">
-        <a [href]="'#' + link.fragment" (click)="menuOpen.set(false)">{{ i18n.t(link.label) }}</a>
+        <a
+          [href]="'#' + link.fragment"
+          [class.is-active]="activeLink() === link.fragment"
+          [attr.aria-current]="activeLink() === link.fragment ? 'location' : null"
+          (click)="menuOpen.set(false)"
+        >
+          {{ i18n.t(link.label) }}
+        </a>
       </li>
     }
     <li>

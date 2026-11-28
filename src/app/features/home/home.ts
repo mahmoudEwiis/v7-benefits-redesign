@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, inject } from '@angular/core';
+import { ScrollSpy } from '../../core/services/scroll-spy';
 import { Hero } from './sections/hero/hero';
 import { About } from './sections/about/about';
 import { Flavors } from './sections/flavors/flavors';
@@ -27,4 +28,11 @@ import { Contact } from './sections/contact/contact';
     <app-contact />
   `,
 })
-export class Home {}
+export class Home {
+  constructor() {
+    const spy = inject(ScrollSpy);
+    // Sections that own a header link; "flavors" lights up "products" too.
+    afterNextRender(() => spy.watch(['about', 'flavors', 'products', 'events', 'contact']));
+    inject(DestroyRef).onDestroy(() => spy.stop());
+  }
+}

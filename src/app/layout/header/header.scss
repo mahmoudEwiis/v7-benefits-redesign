@@ -45,6 +45,7 @@
 }
 
 .nav a {
+  position: relative;
   display: block;
   padding: 0.45rem 1.1rem;
   border-radius: var(--radius-pill);
@@ -54,8 +55,21 @@
     color 0.2s ease;
 
   &:hover {
+    background: var(--flavor-soft);
+    color: var(--v7-green-600);
+  }
+
+  // Active section: solid brand pill with a small jelly pop.
+  &.is-active {
     background: var(--v7-green);
     color: #fff;
+    animation: nav-pop 0.45s var(--ease-jelly);
+  }
+}
+
+@keyframes nav-pop {
+  from {
+    transform: scale(0.88);
   }
 }
 
@@ -150,8 +164,9 @@
     font-weight: 900;
     border-radius: var(--radius-md);
 
-    &:hover {
-      background: rgb(255 255 255 / 0.12);
+    &:hover,
+    &.is-active {
+      background: rgb(255 255 255 / 0.16);
     }
   }
 }

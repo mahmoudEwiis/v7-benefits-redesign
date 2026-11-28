@@ -28,6 +28,7 @@ export class ScrollService {
   private readonly listeners = new Set<FrameListener>();
 
   private ticking = false;
+  private request = () => {};
   private lastY = 0;
   private velocity = 0;
 
@@ -37,11 +38,11 @@ export class ScrollService {
   constructor() {
     if (!this.isBrowser) return;
     this.zone.runOutsideAngular(() => {
-      const request = () => {
+      const request = (this.request = () => {
         if (this.ticking) return;
         this.ticking = true;
         requestAnimationFrame(this.flush);
-      };
+      });
       addEventListener('scroll', request, { passive: true });
       addEventListener('resize', request, { passive: true });
       inject(DestroyRef).onDestroy(() => {
@@ -77,5 +78,10 @@ export class ScrollService {
     if (isScrolled !== this.scrolled()) this.zone.run(() => this.scrolled.set(isScrolled));
 
     for (const listener of this.listeners) listener(frame);
+
+    // Keep ticking briefly after the last scroll event so velocity-based
+    // effects can settle back to rest, then go fully idle.
+    if (Math.abs(this.velocity) > 0.05) this.request();
+    else this.velocity = 0;
   };
 }

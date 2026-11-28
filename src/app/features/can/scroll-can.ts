@@ -10,16 +10,19 @@ import {
   viewChild,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { Can, LABEL_WIDTH } from './can';
+import { Can, SHINE_PERIOD } from './can';
 import { CanStop, LOOK_AHEAD, flavorAt, poseAt, readStops } from './can-stops';
 import { ALL_FLAVORS } from '../../core/data/site-content';
 import { ScrollFrame, ScrollService } from '../../core/services/scroll.service';
 import { MotionService } from '../../core/services/motion.service';
 
-/** Label travel per scrolled pixel. ~0.55 gives one full turn every ~1150px. */
+/** Highlight travel per scrolled pixel. */
 const SPIN_RATIO = 0.55;
-const CAN_W = 200;
-const CAN_H = 400;
+/** rotateY swing (deg) and its period in scrolled px. */
+const TURN_AMPLITUDE = 18;
+const TURN_PERIOD = 900;
+const CAN_W = 240;
+const CAN_H = 384;
 /** Max squash/stretch applied from scroll velocity (jelly feel). */
 const MAX_SQUASH = 0.14;
 
@@ -61,6 +64,7 @@ export class ScrollCan {
         typeof ResizeObserver === 'function' ? new ResizeObserver(() => this.measure()) : undefined;
       resizeObserver?.observe(document.body);
       const stop = this.scroll.onFrame((frame) => this.render(frame));
+      this.preloadFlavors();
       destroyRef.onDestroy(() => {
         stop();
         resizeObserver?.disconnect();
@@ -101,10 +105,12 @@ export class ScrollCan {
     }
 
     if (!this.motion.reduced()) {
-      const spin = `${((y * SPIN_RATIO) % LABEL_WIDTH).toFixed(1)}px`;
+      const spin = `${((y * SPIN_RATIO) % SHINE_PERIOD).toFixed(1)}px`;
       if (spin !== this.last.spin) {
         this.last.spin = spin;
         this.host.style.setProperty('--spin', spin);
+        const turn = Math.sin((y / TURN_PERIOD) * Math.PI * 2) * TURN_AMPLITUDE;
+        this.host.style.setProperty('--turn', `${turn.toFixed(2)}deg`);
       }
       this.squash(frame.velocity);
     }
@@ -120,6 +126,14 @@ export class ScrollCan {
     if (transform === this.last.jelly) return;
     this.last.jelly = transform;
     this.jelly().nativeElement.style.transform = transform;
+  }
+
+  /** Warm the cache with every flavor photo once the page is idle. */
+  private preloadFlavors(): void {
+    const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
+    const run = () => ALL_FLAVORS.forEach((f) => f.image && (new Image().src = f.image));
+    if (idle) idle(run);
+    else setTimeout(run, 1500);
   }
 
   private syncFlavor(id: string | undefined): void {

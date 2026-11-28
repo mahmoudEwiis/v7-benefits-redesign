@@ -1,0 +1,89 @@
+:host {
+  --spin: 0px;
+  display: block;
+  inline-size: 200px;
+  direction: ltr;
+}
+
+.can {
+  position: relative;
+  filter: drop-shadow(0 40px 40px rgb(0 0 0 / 0.22));
+}
+
+.lid,
+.base {
+  inline-size: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.lid {
+  margin-block-end: -14px;
+}
+
+.base {
+  margin-block-start: -4px;
+}
+
+.body {
+  position: relative;
+  block-size: 330px;
+  overflow: hidden;
+  border-radius: 14px 14px 50% 50% / 10px 10px 16px 16px;
+  background: var(--c);
+  transition: background-color 0.5s ease;
+  isolation: isolate;
+}
+
+.track {
+  display: flex;
+  inline-size: calc(628px * 2);
+  block-size: 100%;
+  transform: translate3d(calc(var(--spin) * -1), 0, 0);
+  will-change: transform;
+}
+
+.label {
+  flex: none;
+  inline-size: 628px;
+  block-size: 100%;
+
+  rect,
+  path,
+  circle {
+    transition: fill 0.5s ease;
+  }
+
+  .tag {
+    font: 800 15px/1 system-ui, sans-serif;
+    letter-spacing: 3px;
+    fill: #fff;
+    text-anchor: middle;
+  }
+
+  .flavor {
+    font: 900 40px/1 system-ui, sans-serif;
+    letter-spacing: 1px;
+    fill: #fff;
+    text-anchor: middle;
+  }
+}
+
+// Static cylindrical lighting: dark rims, a specular highlight, soft core.
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0.5) 0%,
+      rgb(0 0 0 / 0.08) 14%,
+      rgb(255 255 255 / 0.5) 27%,
+      rgb(255 255 255 / 0.05) 38%,
+      rgb(0 0 0 / 0) 60%,
+      rgb(0 0 0 / 0.18) 82%,
+      rgb(0 0 0 / 0.55) 100%
+    ),
+    linear-gradient(180deg, rgb(255 255 255 / 0.25), transparent 12%, transparent 90%, rgb(0 0 0 / 0.2));
+}

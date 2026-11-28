@@ -57,12 +57,13 @@ export class ScrollCan {
 
     afterNextRender(() => {
       // Re-measure whenever the document size changes (lazy route, images, fonts).
-      const resizeObserver = new ResizeObserver(() => this.measure());
-      resizeObserver.observe(document.body);
+      const resizeObserver =
+        typeof ResizeObserver === 'function' ? new ResizeObserver(() => this.measure()) : undefined;
+      resizeObserver?.observe(document.body);
       const stop = this.scroll.onFrame((frame) => this.render(frame));
       destroyRef.onDestroy(() => {
         stop();
-        resizeObserver.disconnect();
+        resizeObserver?.disconnect();
       });
     });
   }

@@ -37,7 +37,7 @@ const num = (value: string | undefined, fallback: number) => {
  * Layout is read once here (on load/resize), never inside the scroll frame.
  */
 export function readStops(root: ParentNode = document): CanStop[] {
-  const mobile = matchMedia(MOBILE_QUERY).matches;
+  const mobile = typeof matchMedia === 'function' && matchMedia(MOBILE_QUERY).matches;
   const vh = innerHeight;
   const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
   const pick = (d: DOMStringMap, key: string) =>

@@ -3,13 +3,13 @@ import { Can } from './can';
 import { ALL_FLAVORS } from '../../core/data/site-content';
 
 describe('Can', () => {
-  it('renders the official product photo with an accessible label', async () => {
+  it('renders a canvas can with an accessible label', async () => {
     const fixture = TestBed.createComponent(Can);
     const flavor = ALL_FLAVORS.find((f) => f.id === 'blueberry')!;
     fixture.componentRef.setInput('flavor', flavor);
     await fixture.whenStable();
     const host = fixture.nativeElement as HTMLElement;
     expect(host.getAttribute('aria-label')).toContain(flavor.name);
-    expect(host.querySelector('img')?.getAttribute('src')).toBe(flavor.image);
+    expect(host.querySelector('canvas')).toBeTruthy();
   });
 });

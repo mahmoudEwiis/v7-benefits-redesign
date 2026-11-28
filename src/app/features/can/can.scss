@@ -3,53 +3,12 @@
   display: block;
   inline-size: 240px;
   aspect-ratio: 400 / 640;
-  perspective: 900px;
 }
 
-.turn {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  transform: rotateY(var(--turn, 0deg));
-  will-change: transform;
-}
-
-.face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-
-  img {
-    inline-size: 100%;
-    block-size: 100%;
-    user-select: none;
-  }
-}
-
-// Specular highlight clipped to the can silhouette (the photo is its own mask).
-.shine {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  -webkit-mask: var(--mask) center / 100% 100% no-repeat;
-  mask: var(--mask) center / 100% 100% no-repeat;
-  mix-blend-mode: soft-light;
-  pointer-events: none;
-
-  span {
-    position: absolute;
-    inset-block: 0;
-    left: -100%;
-    inline-size: 300%;
-    background: repeating-linear-gradient(
-      90deg,
-      transparent 0 70px,
-      rgb(255 255 255 / 0.85) 110px,
-      transparent 150px 240px
-    );
-    transform: translate3d(calc(var(--spin, 0px) * 0.5), 0, 0);
-    will-change: transform;
-  }
+canvas {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
 }
 
 // Soft contact shadow: a blurred ellipse is far cheaper than drop-shadow().
@@ -61,34 +20,4 @@
   border-radius: 50%;
   background: radial-gradient(closest-side, rgb(0 0 0 / 0.35), transparent);
   filter: blur(6px);
-}
-
-// Flavor swap: the can turns around its axis.
-.flip-in {
-  animation: flip-in 0.55s var(--ease-jelly) both;
-}
-
-.flip-out {
-  animation: flip-out 0.28s ease-in both;
-}
-
-@keyframes flip-in {
-  from {
-    transform: rotateY(-90deg) scale(0.92);
-    opacity: 0;
-  }
-}
-
-@keyframes flip-out {
-  to {
-    transform: rotateY(90deg) scale(0.92);
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flip-in,
-  .flip-out {
-    animation-duration: 0.01ms;
-  }
 }

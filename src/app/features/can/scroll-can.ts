@@ -10,17 +10,14 @@ import {
   viewChild,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { Can, SHINE_PERIOD } from './can';
+import { Can } from './can';
 import { CanStop, LOOK_AHEAD, flavorAt, poseAt, readStops } from './can-stops';
 import { ALL_FLAVORS } from '../../core/data/site-content';
 import { ScrollFrame, ScrollService } from '../../core/services/scroll.service';
 import { MotionService } from '../../core/services/motion.service';
 
-/** Highlight travel per scrolled pixel. */
-const SPIN_RATIO = 0.55;
-/** rotateY swing (deg) and its period in scrolled px. */
-const TURN_AMPLITUDE = 18;
-const TURN_PERIOD = 900;
+/** One full turn of the can every N scrolled pixels. */
+const PX_PER_TURN = 1100;
 const CAN_W = 240;
 const CAN_H = 384;
 /** Max squash/stretch applied from scroll velocity (jelly feel). */
@@ -41,17 +38,17 @@ const MAX_SQUASH = 0.14;
   host: { 'aria-hidden': 'true' },
 })
 export class ScrollCan {
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly scroll = inject(ScrollService);
   private readonly motion = inject(MotionService);
   private readonly rig = viewChild.required<ElementRef<HTMLElement>>('rig');
   private readonly jelly = viewChild.required<ElementRef<HTMLElement>>('jelly');
+  private readonly can = viewChild.required(Can);
 
   protected readonly flavor = signal(ALL_FLAVORS[0]);
 
   private stops: CanStop[] = [];
   /** Last values written to the DOM, to skip redundant style writes. */
-  private last = { transform: '', opacity: '', spin: '', jelly: '' };
+  private last = { transform: '', opacity: '', jelly: '' };
   private measured = { w: 0, h: 0, docH: 0 };
 
   constructor() {
@@ -105,13 +102,8 @@ export class ScrollCan {
     }
 
     if (!this.motion.reduced()) {
-      const spin = `${((y * SPIN_RATIO) % SHINE_PERIOD).toFixed(1)}px`;
-      if (spin !== this.last.spin) {
-        this.last.spin = spin;
-        this.host.style.setProperty('--spin', spin);
-        const turn = Math.sin((y / TURN_PERIOD) * Math.PI * 2) * TURN_AMPLITUDE;
-        this.host.style.setProperty('--turn', `${turn.toFixed(2)}deg`);
-      }
+      // Real rotation around the can's own axis, redrawn only when it changes.
+      this.can().setSpin((y / PX_PER_TURN) * Math.PI * 2);
       this.squash(frame.velocity);
     }
 

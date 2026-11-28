@@ -1,17 +1,2 @@
 <div class="shadow" aria-hidden="true"></div>
-<div class="turn">
-  @for (f of current(); track f.id) {
-    <div class="face" animate.enter="flip-in" animate.leave="flip-out" [style.--mask]="'url(' + f.image + ')'">
-      <img
-        [src]="f.image"
-        alt=""
-        width="400"
-        height="640"
-        decoding="async"
-        [attr.fetchpriority]="priority() ? 'high' : null"
-        draggable="false"
-      />
-      <div class="shine" aria-hidden="true"><span></span></div>
-    </div>
-  }
-</div>
+<canvas #canvas [width]="size.width" [height]="size.height"></canvas>

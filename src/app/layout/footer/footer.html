@@ -2,25 +2,25 @@
   <div class="container grid">
     <div class="brand">
       <app-logo color="#fff" size="96px" />
-      <p class="slogan">من مصر إلى العالم</p>
+      <p class="slogan">{{ i18n.t(ui.slogan) }}</p>
     </div>
 
-    <nav aria-label="روابط الموقع">
+    <nav [attr.aria-label]="i18n.t(ui.siteLinks)">
       <ul class="links">
-        @for (link of links; track link) {
-          <li><a href="#top">{{ link }}</a></li>
+        @for (link of links; track link.en) {
+          <li><a href="#top">{{ i18n.t(link) }}</a></li>
         }
       </ul>
     </nav>
 
-    <div class="social" aria-label="تابعنا">
-      <a href="#" aria-label="فيسبوك">
+    <div class="social" [attr.aria-label]="i18n.t(ui.followUs)">
+      <a href="#" aria-label="Facebook">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.4V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6Z" /></svg>
       </a>
-      <a href="#" aria-label="إنستجرام">
+      <a href="#" aria-label="Instagram">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm5.5-1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z" /></svg>
       </a>
-      <a href="#" aria-label="تيك توك">
+      <a href="#" aria-label="TikTok">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3c.4 2.3 1.9 3.8 4 4v3.2a7 7 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3.3A2.8 2.8 0 1 0 11.8 15V3Z" /></svg>
       </a>
     </div>
@@ -28,6 +28,6 @@
 
   <div class="container legal">
     <span>© {{ year }} V7 BENEFITS</span>
-    <span>صُنع في مصر بكل حب</span>
+    <span>{{ i18n.t(ui.madeIn) }}</span>
   </div>
 </footer>

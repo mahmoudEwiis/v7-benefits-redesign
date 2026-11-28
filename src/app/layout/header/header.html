@@ -1,21 +1,29 @@
 <div class="bar container">
-  <a class="brand" href="#top" aria-label="V7 الرئيسية">
+  <a class="brand" href="#top" [attr.aria-label]="i18n.t(ui.home)">
     <app-logo size="52px" />
   </a>
 
-  <nav class="nav" aria-label="القائمة الرئيسية">
+  <nav class="nav" [attr.aria-label]="i18n.t(ui.mainNav)">
     <ul>
       @for (link of links; track link.fragment) {
         <li>
-          <a [href]="'#' + link.fragment">{{ link.label }}</a>
+          <a [href]="'#' + link.fragment">{{ i18n.t(link.label) }}</a>
         </li>
       }
     </ul>
   </nav>
 
   <div class="actions">
-    <a class="lang" href="https://v7-benefits.com/" hreflang="en" lang="en">EN</a>
-    <a class="btn cta" href="#products">اكتشف النكهات</a>
+    <a
+      class="lang"
+      [routerLink]="['/', i18n.other()]"
+      [attr.hreflang]="i18n.other()"
+      [attr.lang]="i18n.other()"
+      [attr.aria-label]="i18n.t(ui.switchLang)"
+    >
+      {{ i18n.lang() === 'ar' ? 'EN' : 'ع' }}
+    </a>
+    <a class="btn cta" href="#products">{{ i18n.t(ui.discover) }}</a>
     <button
       class="burger"
       type="button"
@@ -23,7 +31,7 @@
       aria-controls="mobile-menu"
       (click)="toggleMenu()"
     >
-      <span class="visually-hidden">{{ menuOpen() ? 'إغلاق القائمة' : 'فتح القائمة' }}</span>
+      <span class="visually-hidden">{{ i18n.t(menuOpen() ? ui.closeMenu : ui.openMenu) }}</span>
       <span class="burger-line"></span>
       <span class="burger-line"></span>
     </button>
@@ -34,8 +42,13 @@
   <ul>
     @for (link of links; track link.fragment; let i = $index) {
       <li [style.--i]="i">
-        <a [href]="'#' + link.fragment" (click)="menuOpen.set(false)">{{ link.label }}</a>
+        <a [href]="'#' + link.fragment" (click)="menuOpen.set(false)">{{ i18n.t(link.label) }}</a>
       </li>
     }
+    <li>
+      <a [routerLink]="['/', i18n.other()]" [attr.lang]="i18n.other()" (click)="menuOpen.set(false)">
+        {{ i18n.t(ui.switchLang) }}
+      </a>
+    </li>
   </ul>
 </div>

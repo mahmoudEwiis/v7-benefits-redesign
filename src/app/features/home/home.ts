@@ -6,10 +6,11 @@ import { Products } from './sections/products/products';
 import { Video } from './sections/video/video';
 import { Testimonials } from './sections/testimonials/testimonials';
 import { Events } from './sections/events/events';
+import { Contact } from './sections/contact/contact';
 
 @Component({
   selector: 'app-home',
-  imports: [Hero, About, Flavors, Products, Video, Testimonials, Events],
+  imports: [Hero, About, Flavors, Products, Video, Testimonials, Events, Contact],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-hero />
@@ -23,6 +24,7 @@ import { Events } from './sections/events/events';
     }
     <app-testimonials />
     <app-events />
+    <app-contact />
   `,
 })
 export class Home {}

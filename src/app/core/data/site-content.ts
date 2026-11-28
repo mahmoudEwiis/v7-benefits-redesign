@@ -96,3 +96,6 @@ export const BRAND_VIDEO = {
   poster: media('2025/03/banner2.jpg'),
   title: 'هل أنت مستعد لاكتشاف مشروبك المفضل الجديد؟',
 };
+
+/** Where the "contact us" CTA points until a dedicated contact page exists. */
+export const CONTACT_URL = 'https://v7-benefits.com/ar/';

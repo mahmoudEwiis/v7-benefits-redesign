@@ -6,7 +6,9 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "media:sync": "node scripts/sync-media.mjs",
+    "test:ci": "ng test --watch=false"
   },
   "private": true,
   "packageManager": "npm@10.9.9",

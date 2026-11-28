@@ -13,6 +13,7 @@ A modern, RTL-first redesign of [v7-benefits.com](https://v7-benefits.com/ar/) b
   - squashes and stretches like jelly based on scroll velocity,
   - flips around its axis to switch flavor (and the page accent color) per section.
 - **Pinned flavor showcase** with one viewport per flavor.
+- **Arabic / English**: `/ar` (RTL, default) and `/en` (LTR) routes with an in-app switcher; copy lives in `site-content.ts` and `ui-strings.ts` as `{ ar, en }` pairs, and the can choreography mirrors automatically for LTR.
 - Product lines (V7, Flavored Malt, Super Soda), benefits, video, testimonials, events and contact CTA, all with the brand's original Arabic copy.
 
 ## Performance notes

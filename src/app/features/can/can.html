@@ -1,50 +1,17 @@
-<div class="can">
-  <svg class="lid" viewBox="0 0 200 44" aria-hidden="true">
-    <defs>
-      <linearGradient id="can-metal" x1="0" x2="1">
-        <stop offset="0" stop-color="#8d949b" />
-        <stop offset="0.3" stop-color="#f4f6f8" />
-        <stop offset="0.55" stop-color="#b9c0c6" />
-        <stop offset="1" stop-color="#6c737a" />
-      </linearGradient>
-    </defs>
-    <path d="M14 44 C 14 20, 30 10, 100 10 C 170 10, 186 20, 186 44 Z" fill="url(#can-metal)" />
-    <ellipse cx="100" cy="12" rx="70" ry="9" fill="#d9dde1" stroke="#9aa1a8" stroke-width="2" />
-    <ellipse cx="100" cy="12" rx="56" ry="6" fill="#c3c9ce" />
-    <rect x="86" y="6" width="34" height="9" rx="4.5" fill="#a7aeb4" />
-  </svg>
-
-  <div class="body">
-    <div class="track">
-      @for (face of faces; track face) {
-        <svg class="label" [attr.viewBox]="'0 0 ' + labelWidth + ' 340'" aria-hidden="true">
-          <rect width="628" height="340" style="fill: var(--c)" />
-          <path
-            d="M0 70 C 80 40, 160 100, 314 66 S 548 40, 628 70 L628 0 L0 0Z"
-            style="fill: var(--a)"
-            opacity="0.9"
-          />
-          <path
-            d="M0 290 C 120 260, 220 320, 314 292 S 520 262, 628 290 L628 340 L0 340Z"
-            fill="#fff"
-            opacity="0.92"
-          />
-          <!-- Front face: official logo -->
-          <image href="/assets/brand/logo.webp" x="94" y="108" width="128" height="114" />
-          <text x="158" y="258" class="tag">VITAMIN SPARKLING</text>
-          <!-- Back face: flavor name -->
-          <text x="471" y="170" class="flavor">{{ flavor().label }}</text>
-          <text x="471" y="206" class="tag">BENEFITS · 100% NATURAL</text>
-          <circle cx="400" cy="250" r="14" style="fill: var(--a)" opacity="0.7" />
-          <circle cx="545" cy="120" r="9" style="fill: var(--a)" opacity="0.6" />
-          <circle cx="40" cy="200" r="11" style="fill: var(--a)" opacity="0.5" />
-        </svg>
-      }
+<div class="shadow" aria-hidden="true"></div>
+<div class="turn">
+  @for (f of current(); track f.id) {
+    <div class="face" animate.enter="flip-in" animate.leave="flip-out" [style.--mask]="'url(' + f.image + ')'">
+      <img
+        [src]="f.image"
+        alt=""
+        width="400"
+        height="640"
+        decoding="async"
+        [attr.fetchpriority]="priority() ? 'high' : null"
+        draggable="false"
+      />
+      <div class="shine" aria-hidden="true"><span></span></div>
     </div>
-    <div class="shade"></div>
-  </div>
-
-  <svg class="base" viewBox="0 0 200 26" aria-hidden="true">
-    <path d="M10 0 L190 0 C 186 16, 160 24, 100 24 C 40 24, 14 16, 10 0Z" fill="url(#can-metal)" />
-  </svg>
+  }
 </div>

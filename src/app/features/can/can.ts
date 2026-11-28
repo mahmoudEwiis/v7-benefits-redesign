@@ -1,16 +1,18 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { Flavor } from '../../core/models/content.models';
 
-/** Width of the printed label = circumference of a 200px wide can (π · d). */
-export const LABEL_WIDTH = 628;
+/** Horizontal travel (px) of the specular highlight for one full "turn". */
+export const SHINE_PERIOD = 480;
 
 /**
- * A drinks can built from layered HTML + inline SVG (no images, no WebGL).
+ * The official V7 can, rendered from the brand's own product photography
+ * (transparent cut-outs) so the packaging design is 1:1 with the real product.
  *
- * The label is a seamless strip twice the circumference wide. Rotating the can
- * is faked by translating that strip horizontally (`--spin`, in px) behind a
- * static cylindrical shading layer, so the effect is a pure compositor
- * transform: no layout, no repaint per frame.
+ * Motion is layered on top with compositor-only transforms:
+ *  - `--turn` (deg): a gentle rotateY so the can turns towards the viewer,
+ *  - `--spin` (px): a specular highlight, masked to the can silhouette, that
+ *    sweeps across the metal and sells the rotation,
+ *  - flavor changes flip the can around its axis (enter/leave animations).
  */
 @Component({
   selector: 'app-can',
@@ -18,15 +20,16 @@ export const LABEL_WIDTH = 628;
   templateUrl: './can.html',
   styleUrl: './can.scss',
   host: {
-    '[style.--c]': 'flavor().color',
-    '[style.--a]': 'flavor().accent',
     '[attr.aria-label]': 'ariaLabel()',
     role: 'img',
   },
 })
 export class Can {
   readonly flavor = input.required<Flavor>();
+  /** Use high fetch priority for the above-the-fold instance (LCP). */
+  readonly priority = input(false);
+
   protected readonly ariaLabel = computed(() => `علبة V7 بنكهة ${this.flavor().name}`);
-  protected readonly faces = [0, 1];
-  protected readonly labelWidth = LABEL_WIDTH;
+  /** Single-item list keyed by flavor id so a flavor swap re-runs enter/leave. */
+  protected readonly current = computed(() => [this.flavor()]);
 }

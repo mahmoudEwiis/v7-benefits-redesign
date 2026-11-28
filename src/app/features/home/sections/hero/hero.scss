@@ -118,3 +118,10 @@
     animation: none;
   }
 }
+
+// The can sits on the right in LTR: move the glow with it.
+:host-context([dir='ltr']) .hero {
+  background:
+    radial-gradient(60% 60% at 75% 55%, var(--flavor-soft), transparent 70%),
+    linear-gradient(180deg, #f7fbf8, #fff);
+}

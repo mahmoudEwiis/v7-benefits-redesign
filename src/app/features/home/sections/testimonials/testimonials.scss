@@ -70,3 +70,13 @@
     overflow-x: auto;
   }
 }
+
+:host-context([dir='ltr']) .track {
+  animation-name: slide-ltr;
+}
+
+@keyframes slide-ltr {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}

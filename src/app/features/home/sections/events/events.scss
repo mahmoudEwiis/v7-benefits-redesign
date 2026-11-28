@@ -64,3 +64,8 @@
   color: var(--v7-green);
   transition: gap 0.3s var(--ease-jelly);
 }
+
+// The arrow is drawn for RTL ("forward" = left); flip it for LTR.
+:host-context([dir='ltr']) .dir-arrow {
+  transform: scaleX(-1);
+}

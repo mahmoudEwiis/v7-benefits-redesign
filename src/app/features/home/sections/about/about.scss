@@ -103,3 +103,14 @@
     animation: none;
   }
 }
+
+// LTR content flows the other way, so the marquee runs towards -x.
+:host-context([dir='ltr']) .marquee-track {
+  animation-name: marquee-ltr;
+}
+
+@keyframes marquee-ltr {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}

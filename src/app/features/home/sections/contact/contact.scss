@@ -31,3 +31,9 @@
     padding-block-end: 55svh;
   }
 }
+
+:host-context([dir='ltr']) .contact {
+  background:
+    radial-gradient(50% 60% at 76% 50%, color-mix(in oklab, var(--flavor) 25%, white), transparent 70%),
+    #fff;
+}

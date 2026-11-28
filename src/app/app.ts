@@ -5,6 +5,7 @@ import { Footer } from './layout/footer/footer';
 import { ScrollCan } from './features/can/scroll-can';
 import { I18n } from './core/i18n/i18n';
 import { UI } from './core/i18n/ui-strings';
+import { AnchorScroll } from './core/services/anchor-scroll';
 
 @Component({
   selector: 'app-root',
@@ -16,4 +17,8 @@ import { UI } from './core/i18n/ui-strings';
 export class App {
   protected readonly i18n = inject(I18n);
   protected readonly ui = UI;
+
+  constructor() {
+    inject(AnchorScroll).init();
+  }
 }

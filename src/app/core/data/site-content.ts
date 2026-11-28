@@ -1,4 +1,4 @@
-import { media } from '../config';
+import { asset } from '../config';
 import { Localized } from '../i18n/i18n';
 import {
   Feature,
@@ -33,24 +33,24 @@ export const ABOUT_TEXT: Localized = {
 const SUMMER: Localized = { ar: 'إصدار الصيف', en: 'Summer edition' };
 
 const V7_FLAVORS: Flavor[] = [
-  { id: 'cream-soda', name: { ar: 'كريم صودا', en: 'Cream Soda' }, label: 'CREAM SODA', color: '#e9b872', accent: '#fff1d6', image: media('2026/07/Cream-Soda.webp'), badge: SUMMER },
-  { id: 'pink-lemonade', name: { ar: 'عصير الليمون الوردي', en: 'Pink Lemonade' }, label: 'PINK LEMONADE', color: '#ef6f9c', accent: '#ffd6e5', image: media('2026/06/Pink-Lemonade.webp') },
-  { id: 'pomegranate', name: { ar: 'رمان', en: 'Pomegranate' }, label: 'POMEGRANATE', color: '#b91c3c', accent: '#ff8fa3', image: media('2025/03/Pomegranate-1.webp') },
-  { id: 'blueberry', name: { ar: 'بلوبيري', en: 'Blueberry' }, label: 'BLUEBERRY', color: '#4146b8', accent: '#a9b1ff', image: media('2025/03/Blueberry-2.webp') },
-  { id: 'lemon-mint', name: { ar: 'ليمون نعناع', en: 'Lemon Mint' }, label: 'LEMON MINT', color: '#7cbf3a', accent: '#e4f8b8', image: media('2025/03/Lemon-Mint.webp') },
-  { id: 'pina-colada', name: { ar: 'بينا كولادة', en: 'Piña Colada' }, label: 'PIÑA COLADA', color: '#f2c230', accent: '#fff3b0', image: media('2025/03/Pinacolada-2.webp') },
+  { id: 'cream-soda', name: { ar: 'كريم صودا', en: 'Cream Soda' }, label: 'CREAM SODA', color: '#e9b872', accent: '#fff1d6', image: asset('products/cream-soda.webp'), badge: SUMMER },
+  { id: 'pink-lemonade', name: { ar: 'عصير الليمون الوردي', en: 'Pink Lemonade' }, label: 'PINK LEMONADE', color: '#ef6f9c', accent: '#ffd6e5', image: asset('products/pink-lemonade.webp') },
+  { id: 'pomegranate', name: { ar: 'رمان', en: 'Pomegranate' }, label: 'POMEGRANATE', color: '#b91c3c', accent: '#ff8fa3', image: asset('products/pomegranate.webp') },
+  { id: 'blueberry', name: { ar: 'بلوبيري', en: 'Blueberry' }, label: 'BLUEBERRY', color: '#4146b8', accent: '#a9b1ff', image: asset('products/blueberry.webp') },
+  { id: 'lemon-mint', name: { ar: 'ليمون نعناع', en: 'Lemon Mint' }, label: 'LEMON MINT', color: '#7cbf3a', accent: '#e4f8b8', image: asset('products/lemon-mint.webp') },
+  { id: 'pina-colada', name: { ar: 'بينا كولادة', en: 'Piña Colada' }, label: 'PIÑA COLADA', color: '#f2c230', accent: '#fff3b0', image: asset('products/pina-colada.webp') },
 ];
 
 const MALT_FLAVORS: Flavor[] = [
-  { id: 'pineapple-malt', name: { ar: 'ڤي7 شعير الأناناس', en: 'V7 Pineapple Malt' }, label: 'PINEAPPLE MALT', color: '#e39a2d', accent: '#ffe0a8', image: media('2025/04/Malt-copy-1.webp') },
-  { id: 'apple-malt', name: { ar: 'ڤي7 شعير التفاح', en: 'V7 Apple Malt' }, label: 'APPLE MALT', color: '#6aa93a', accent: '#d6f5b5', image: media('2026/06/Apple-Malt.webp') },
+  { id: 'pineapple-malt', name: { ar: 'ڤي7 شعير الأناناس', en: 'V7 Pineapple Malt' }, label: 'PINEAPPLE MALT', color: '#e39a2d', accent: '#ffe0a8', image: asset('products/pineapple-malt.webp') },
+  { id: 'apple-malt', name: { ar: 'ڤي7 شعير التفاح', en: 'V7 Apple Malt' }, label: 'APPLE MALT', color: '#6aa93a', accent: '#d6f5b5', image: asset('products/apple-malt.webp') },
 ];
 
 const SUPER_SODA_FLAVORS: Flavor[] = [
-  { id: 'v-orange', name: { ar: 'ڤي أورانج', en: 'V Orange' }, label: 'V ORANGE', color: '#f27a1a', accent: '#ffd2a8', image: media('2026/10/Orange-2-res.webp') },
-  { id: 'v-super-soda', name: { ar: 'ڤي سوبر صودا', en: 'V Cola' }, label: 'SUPER SODA', color: '#248acc', accent: '#bfe3fb', image: media('2025/03/VSS.webp') },
-  { id: 'v-diet-cola', name: { ar: 'ڤي دايت كولا', en: 'V Diet Cola' }, label: 'DIET COLA', color: '#2a2a2a', accent: '#bdbdbd', image: media('2025/03/VSS-Diet.webp') },
-  { id: 'v-lemon', name: { ar: 'ڤي ليمون', en: 'V Lemon' }, label: 'V LEMON', color: '#e8c81a', accent: '#fff6a6', image: media('2025/04/Lemon.webp') },
+  { id: 'v-orange', name: { ar: 'ڤي أورانج', en: 'V Orange' }, label: 'V ORANGE', color: '#f27a1a', accent: '#ffd2a8', image: asset('products/v-orange.webp') },
+  { id: 'v-super-soda', name: { ar: 'ڤي سوبر صودا', en: 'V Cola' }, label: 'SUPER SODA', color: '#248acc', accent: '#bfe3fb', image: asset('products/v-super-soda.webp') },
+  { id: 'v-diet-cola', name: { ar: 'ڤي دايت كولا', en: 'V Diet Cola' }, label: 'DIET COLA', color: '#2a2a2a', accent: '#bdbdbd', image: asset('products/v-diet-cola.webp') },
+  { id: 'v-lemon', name: { ar: 'ڤي ليمون', en: 'V Lemon' }, label: 'V LEMON', color: '#e8c81a', accent: '#fff6a6', image: asset('products/v-lemon.webp') },
 ];
 
 const LINEUP_COPY: Localized = {
@@ -134,9 +134,9 @@ export const TESTIMONIALS: Testimonial[] = [
 ];
 
 export const EVENTS: NewsEvent[] = [
-  { title: { ar: 'حملة كأس العالم', en: 'World Cup campaign' }, image: media('2025/03/event1.jpg'), href: '#events' },
-  { title: { ar: 'OC سبورت', en: 'OC Sport' }, image: media('2025/03/event2.jpg'), href: '#events' },
-  { title: { ar: 'ذا جيم', en: 'The Game' }, image: media('2025/03/event3.jpg'), href: '#events' },
+  { title: { ar: 'حملة كأس العالم', en: 'World Cup campaign' }, image: asset('events/world-cup.jpg'), href: '#events' },
+  { title: { ar: 'OC سبورت', en: 'OC Sport' }, image: asset('events/oc-sport.jpg'), href: '#events' },
+  { title: { ar: 'ذا جيم', en: 'The Game' }, image: asset('events/the-game.jpg'), href: '#events' },
 ];
 
 export const FOOTER_LINKS: Localized[] = [
@@ -150,7 +150,7 @@ export const FOOTER_LINKS: Localized[] = [
 
 export const BRAND_VIDEO = {
   youtubeId: 'tNRFHvvzjfE',
-  poster: media('2025/03/banner2.jpg'),
+  poster: asset('video/poster.jpg'),
   title: {
     ar: 'هل أنت مستعد لاكتشاف مشروبك المفضل الجديد؟',
     en: 'Ready to discover your new favorite drink?',

@@ -51,7 +51,6 @@ Any element can declare where the can should be when it reaches the top of the v
 | `npm start` | Dev server on http://localhost:4200 |
 | `npm run build` | Production build to `dist/v7-benefits` |
 | `npm run test:ci` | Unit tests (Vitest) |
-| `npm run media:sync` | Download product/event images into `public/media` to self-host them |
 
 ## Project structure
 
@@ -68,4 +67,12 @@ src/app
 
 ## Brand assets
 
-The official logo lives in `public/assets/brand`. Product photography is currently loaded from the brand's existing media library (`MEDIA_BASE` in `src/app/core/config.ts`); run `npm run media:sync` and point `MEDIA_BASE` to `/media` to self-host it.
+Everything is self-hosted under `public/assets`:
+
+```
+public/assets
+├── brand/      # official logo, favicon, page loader mark
+├── products/   # can photography (transparent cut-outs), one file per flavor id
+├── events/     # news & events photos
+└── video/      # brand video poster
+```

@@ -7,11 +7,11 @@ A modern, RTL-first redesign of [v7-benefits.com](https://v7-benefits.com/ar/) b
 
 ## Highlights
 
-- **Scroll-driven can**: a layered HTML + inline-SVG can (no video, no WebGL) that
-  - spins as you scroll (label strip translated under static cylindrical shading),
+- **Scroll-driven can**: the official V7 can (brand product photography, no video, no WebGL) that
+  - turns as you scroll (rotateY swing + a specular highlight masked to the can),
   - travels between sections along a path declared in markup (`data-can-*` stops),
   - squashes and stretches like jelly based on scroll velocity,
-  - switches flavor (and the page accent color) per section.
+  - flips around its axis to switch flavor (and the page accent color) per section.
 - **Pinned flavor showcase** with one viewport per flavor.
 - Product lines (V7, Flavored Malt, Super Soda), benefits, video, testimonials, events and contact CTA, all with the brand's original Arabic copy.
 

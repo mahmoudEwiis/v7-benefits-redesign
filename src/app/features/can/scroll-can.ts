@@ -14,11 +14,14 @@ import { Can, LABEL_WIDTH } from './can';
 import { CanStop, flavorAt, poseAt, readStops } from './can-stops';
 import { ALL_FLAVORS } from '../../core/data/site-content';
 import { ScrollFrame, ScrollService } from '../../core/services/scroll.service';
+import { MotionService } from '../../core/services/motion.service';
 
 /** Label travel per scrolled pixel. ~0.55 gives one full turn every ~1150px. */
 const SPIN_RATIO = 0.55;
 const CAN_W = 200;
 const CAN_H = 400;
+/** Max squash/stretch applied from scroll velocity (jelly feel). */
+const MAX_SQUASH = 0.14;
 
 /**
  * Fixed, pointer-transparent stage that hosts the hero can and drives it from
@@ -37,7 +40,9 @@ const CAN_H = 400;
 export class ScrollCan {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly scroll = inject(ScrollService);
+  private readonly motion = inject(MotionService);
   private readonly rig = viewChild.required<ElementRef<HTMLElement>>('rig');
+  private readonly jelly = viewChild.required<ElementRef<HTMLElement>>('jelly');
 
   protected readonly flavor = signal(ALL_FLAVORS[0]);
 
@@ -79,10 +84,22 @@ export class ScrollCan {
     rig.style.opacity = pose.opacity.toFixed(3);
     rig.style.visibility = pose.opacity < 0.01 ? 'hidden' : 'visible';
 
-    const spin = (y * SPIN_RATIO) % LABEL_WIDTH;
-    this.host.style.setProperty('--spin', `${spin.toFixed(1)}px`);
+    if (!this.motion.reduced()) {
+      const spin = (y * SPIN_RATIO) % LABEL_WIDTH;
+      this.host.style.setProperty('--spin', `${spin.toFixed(1)}px`);
+      this.squash(frame.velocity);
+    }
 
     this.syncFlavor(flavorAt(this.stops, y, vh * 0.35));
+  }
+
+  /** Stretch along the scroll direction and lean into it, like a jelly. */
+  private squash(velocity: number): void {
+    const v = Math.max(-1, Math.min(1, velocity / 60));
+    const stretch = 1 + Math.abs(v) * MAX_SQUASH;
+    const skew = v * 6;
+    this.jelly().nativeElement.style.transform =
+      `skewY(${skew.toFixed(2)}deg) scale(${(1 / Math.sqrt(stretch)).toFixed(3)}, ${stretch.toFixed(3)})`;
   }
 
   private syncFlavor(id: string | undefined): void {
